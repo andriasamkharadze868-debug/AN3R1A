@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOOMER — Black Friday | Apple iPad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<!-- TOP BLACK FRIDAY BAR -->
+  <div class="top-bar">
+    <div class="marquee">
+      <span>🔥 <span class="bf">BLACK FRIDAY</span> — ფასდაკლება 60%-მდე Apple iPad-ებზე</span>
+      <span>🚚 უფასო მიწოდება 100₾-დან</span>
+      <span>💳 0% განვადება 12 თვემდე</span>
+      <span>🔥 <span class="bf">BLACK FRIDAY</span> — ფასდაკლება 60%-მდე Apple iPad-ებზე</span>
+      <span>🚚 უფასო მიწოდება 100₾-დან</span>
+      <span>💳 0% განვადება 12 თვემდე</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">Z</div>
+        <span class="logo-text">ზუმერი</span>
+      </a>
+
+      <button class="nav-catalog" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>კატალოგი</span>
+      </button>
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="ძიება..." autocomplete="off" />
+        <button class="search-btn" type="button" aria-label="ძიება">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>შესვლა</span>
+        </button>
+        <button class="header-btn cart-btn" type="button" id="cartBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
+          <span>კალათა</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="bf-btn" type="button">%</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="filter-group">
+        <div class="filter-title">ფასი (₾)</div>
+        <div class="filter-body">
+          <div class="price-slider-wrap">
+            <div class="price-track">
+              <div class="fill"></div>
+              <div class="thumb left"></div>
+              <div class="thumb right"></div>
+            </div>
+            <div class="price-inputs">
+              <label>MIN: <input type="number" id="minPrice" value="0" min="0" max="3149" /></label>
+              <label>MAX: <input type="number" id="maxPrice" value="3149" min="0" max="3149" /></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title" data-toggle>
+          ბრენდი
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="filter-body">
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox" checked data-filter="brand" value="Apple" /> Apple</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title" data-toggle>
+          SIM ბარათი
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="filter-body">
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox" data-filter="sim" value="No" /> No</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title" data-toggle>
+          სისტემა
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="filter-body">
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox" data-filter="os" value="iPadOS" /> iPadOS</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title" data-toggle>
+          ეკრანის ტიპი
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="filter-body">
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox" data-filter="screen" value="IPS" /> IPS</label>
+            <label class="checkbox-item"><input type="checkbox" data-filter="screen" value="Liquid Retina IPS LCD" /> Liquid Retina IPS LCD</label>
+            <label class="checkbox-item"><input type="checkbox" data-filter="screen" value="Oled" /> Oled</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title" data-toggle>
+          შიდა მეხსიერება
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="filter-body">
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox" data-filter="storage" value="128 GB" /> 128 GB</label>
+            <label class="checkbox-item"><input type="checkbox" data-filter="storage" value="256 GB" /> 256 GB</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title" data-toggle>
+          განახლების სიხშირე
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="filter-body">
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox" data-filter="hz" value="60 Hz" /> 60 Hz</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title" data-toggle>
+          ჩიპსეტი
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="filter-body">
+          <div class="checkbox-list">
+            <label class="checkbox-item"><input type="checkbox" data-filter="chip" value="Apple A16 Bionic" /> Apple A16 Bionic</label>
+            <label class="checkbox-item"><input type="checkbox" data-filter="chip" value="Apple A20 Pro" /> Apple A20 Pro</label>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <section class="content">
+
+      <!-- BLACK FRIDAY BANNER -->
+      <div class="bf-banner">
+        <div>
+          <h2>🔥 BLACK FRIDAY</h2>
+          <p>Apple iPad-ებზე სპეციალური ფასები. შეთავაზება მოქმედებს შეზღუდული დროით — ნუ გამოტოვებ!</p>
+        </div>
+        <div class="bf-timer" id="bfTimer">
+          <div class="timer-block"><div class="num" id="tDays">02</div><div class="lbl">დღე</div></div>
+          <div class="timer-block"><div class="num" id="tHours">14</div><div class="lbl">სთ</div></div>
+          <div class="timer-block"><div class="num" id="tMins">37</div><div class="lbl">წთ</div></div>
+          <div class="timer-block"><div class="num" id="tSecs">09</div><div class="lbl">წმ</div></div>
+        </div>
+      </div>
+
+      <nav class="breadcrumb">
+        <a href="#">მთავარი</a>
+        <span class="sep">›</span>
+        <a href="#">პლანშეტები</a>
+        <span class="sep">›</span>
+        <span>Apple iPad</span>
+      </nav>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Apple iPad <span class="bf-tag">BLACK FRIDAY</span></h1>
+          <p class="result-count"><span id="resultCount">12</span> პროდუქტი</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <span class="sort-label">დალაგება:</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="default">პოპულარობით</option>
+          <option value="price-asc">ფასი: დაბლიდან მაღლა</option>
+          <option value="price-desc">ფასი: მაღლიდან დაბლა</option>
+          <option value="discount">ფასდაკლებით</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" type="button" title="ბადე" aria-label="ბადე">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button class="view-btn" type="button" title="სია" aria-label="სია">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="product-grid" id="productGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>ზუმერი</h4>
+        <p>ტექნიკის მაღაზია საქართველოში. ორიგინალი პროდუქტები, სწრაფი მიწოდება და 0% განვადება.</p>
+      </div>
+      <div>
+        <h4>კატეგორიები</h4>
+        <a href="#">სმარტფონები</a><br />
+        <a href="#">პლანშეტები</a><br />
+        <a href="#">ლეპტოპები</a><br />
+        <a href="#">აქსესუარები</a>
+      </div>
+      <div>
+        <h4>ინფორმაცია</h4>
+        <a href="#">ჩვენს შესახებ</a><br />
+        <a href="#">მიწოდება</a><br />
+        <a href="#">განვადება</a><br />
+        <a href="#">კონტაქტი</a>
+      </div>
+      <div>
+        <h4>კონტაქტი</h4>
+        <p>თბილისი, საქართველო<br />+995 32 2 XX XX XX<br />info@zoommer.ge</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ზუმერი. ყველა უფლება დაცულია.</span>
+      <span>Black Friday 2026</span>
+    </div>
+  </footer>
+
+  <!-- CART OVERLAY + DRAWER -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="კალათა">
+    <div class="cart-header">
+      <h2>კალათა <span id="cartDrawerCount">0</span></h2>
+      <button class="cart-close" type="button" id="cartClose" aria-label="დახურვა">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
+        <p>კალათა ცარიელია</p>
+        <button type="button" id="cartContinue">გააგრძელე შოპინგი</button>
+      </div>
+      <div id="cartItems"></div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-summary">
+        <div class="cart-summary-row">
+          <span>პროდუქტები</span>
+          <span id="cartSubtotal">0 ₾</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>მიწოდება</span>
+          <span id="cartShipping">უფასო</span>
+        </div>
+        <div class="cart-summary-row total">
+          <span>ჯამი</span>
+          <span id="cartTotal">0 ₾</span>
+        </div>
+      </div>
+      <button class="cart-checkout" type="button" id="cartCheckout">გადახდა</button>
+      <button class="cart-clear" type="button" id="cartClear">კალათის გასუფთავება</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">
+    <span class="check">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+    </span>
+    <span id="toastText">დამატებულია კალათაში</span>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
